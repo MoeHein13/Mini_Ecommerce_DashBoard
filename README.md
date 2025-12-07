@@ -1,73 +1,42 @@
-# React + TypeScript + Vite
+# ShopHub – Mini E‑commerce Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Vite project that showcases a product catalog with search, category filtering, and a lightweight cart experience backed by a mock API.
 
-Currently, two official plugins are available:
+## Features
+- Product listing fetched with React Query from a local json-server at `http://localhost:5500/products`.
+- Search bar and category chips with a curated “featured” view on first load.
+- Cart with quantity controls, removal, and localStorage persistence.
+- Responsive navigation with mobile menu, inline search, and quick cart peek.
+- Tailwind-powered styling plus About/Contact pages for portfolio context.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
+- React 19, TypeScript, Vite
+- React Router 7
+- @tanstack/react-query for data fetching/caching
+- Tailwind CSS 4 for styling
+- Axios + json-server for the mock API
 
-## React Compiler
+## Getting Started
+1) Install dependencies: `npm install`
+2) Start the mock API: `npm run json-server` (serves `data/db.json` on port 5500)
+3) Run the app: `npm run dev` and open the URL Vite prints (usually `http://localhost:5173`)
+4) Build for production: `npm run build` then `npm run preview` to test the bundle
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Available Scripts
+- `npm run dev` – start the Vite dev server
+- `npm run build` – type-check and build for production
+- `npm run preview` – preview the production build locally
+- `npm run lint` – run ESLint
+- `npm run json-server` – serve mock data from `data/db.json`
 
-## Expanding the ESLint configuration
+## Project Structure (key bits)
+- `src/Components` – Navigation, product grid, cart drawer, footer
+- `src/Context` – Product and cart context providers + types
+- `src/Hooks` – typed hooks to consume contexts
+- `src/Pages` – Home, About, Contact routes
+- `data/db.json` – product seed data for json-server
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Customization
+- Update `data/db.json` to change products/categories.
+- Adjust Tailwind styles in `src/index.css` and component classes for branding.
+- Point the Axios base URL in `src/Context/ProductContext.tsx` to your own API if needed.

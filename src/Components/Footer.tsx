@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Twitter, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -17,12 +18,15 @@ const Footer = () => {
           <div className="space-y-2">
             <h2 className=" font-semibold text-xl text-white">QuickLinks</h2>
             <div className="flex flex-col ">
-              <span className="hover:cursor-pointer hover:font-semibold">
+              <Link
+                to="/about"
+                className="hover:cursor-pointer hover:font-semibold"
+              >
                 About Us
-              </span>
-              <span className="hover:cursor-pointer hover:font-semibold">
+              </Link>
+              <Link to="/" className="hover:cursor-pointer hover:font-semibold">
                 Shop
-              </span>
+              </Link>
               <span className="hover:cursor-pointer hover:font-semibold">
                 Blog
               </span>

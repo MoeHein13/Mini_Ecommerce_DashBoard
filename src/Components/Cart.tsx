@@ -62,7 +62,8 @@ const Cart = () => {
           </div>
           <button
             onClick={clearCart}
-            className="text-center rounded-md bg-red-400 w-full mt-2 py-2"
+            className="text-center rounded-md bg-red-400 w-full mt-2 py-2 hover:font-bold cursor-pointer 
+            hover:-translate-y-1 hover:shadow-md"
           >
             Clear Cart
           </button>

@@ -14,6 +14,8 @@ const Products = () => {
 
   const [hasCategory, setHasCategory] = useState<boolean>(false);
 
+  // const [cartOpen, setCartOpen] = useState<boolean>(false);
+
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
     setSearchProducts(e.target.value);
   };
@@ -49,10 +51,11 @@ const Products = () => {
         )
       : searchedProducts;
 
+  // ${cartOpen ? "max-w-3xl" : "max-w-5xl"}
   const renderedCategory = (
-    <div className="space-y-5">
+    <div className="space-y-5 max-w-4xl">
       <h1 className="font-semibold text-2xl">Categories</h1>
-      <div className="grid grid-cols-1 md:grid-cols-5 sm:grid-cols-3">
+      <div className="grid grid-cols-1 md:grid-cols-4 sm:grid-cols-3">
         {categories.map((cat) => (
           <button
             key={cat}
@@ -106,7 +109,12 @@ const Products = () => {
   );
   return (
     <>
-      <Navigation searchProducts={searchProducts} handleSearch={handleSearch} />
+      <Navigation
+        searchProducts={searchProducts}
+        handleSearch={handleSearch}
+        // setCartOpen={setCartOpen}
+        // cartOpen={cartOpen}
+      />
       <section className="py-6 bg-gray-200 w-full">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-2 p-5 ">

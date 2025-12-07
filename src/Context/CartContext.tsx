@@ -1,11 +1,19 @@
-import { useState, type PropsWithChildren } from "react";
+import { useEffect, useState, type PropsWithChildren } from "react";
 import { CartContext } from "./CartContextType";
 import type { productType } from "../types/productstype";
 
 type CartType = productType & { qty: number };
 type CartChildType = PropsWithChildren;
 const CartContextProvider = ({ children }: CartChildType) => {
-  const [cart, setCart] = useState<CartType[]>([]);
+  const [cart, setCart] = useState<CartType[]>(() => {
+    const stored = localStorage.getItem("cart");
+
+    return stored ? JSON.parse(stored) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
 
   const addToCart = (product: productType) => {
     setCart((prev) => {
@@ -26,9 +34,9 @@ const CartContextProvider = ({ children }: CartChildType) => {
 
   const reduceItem = (id: number) => {
     setCart((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, qty: item.qty - 1 } : item
-      )
+      prev
+        .map((item) => (item.id === id ? { ...item, qty: item.qty - 1 } : item))
+        .filter((item) => item.qty > 0)
     );
   };
 
